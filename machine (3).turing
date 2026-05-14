@@ -1,0 +1,131 @@
+{
+    "alphabet": [
+        "a",
+        "b",
+        "c",
+        "d"
+    ],
+    "states": {
+        "q0": {
+            "comment": "Поиск 1-го символа",
+            "a": "a R qA",
+            "b": "b R qB",
+            "c": "c R qC",
+            "d": "d R qD",
+            "λ": "R"
+        },
+        "qA": {
+            "comment": "1-й символ — `a`",
+            "a": "λ R qA",
+            "b": "λ L qBackB",
+            "c": "λ L qBackC",
+            "d": "λ L qBackD",
+            "λ": "!"
+        },
+        "qB": {
+            "comment": "1-й символ — `b",
+            "a": "λ L qBackA",
+            "b": "λ R qB",
+            "c": "λ L qBackC",
+            "d": "λ L qBackD",
+            "λ": "!"
+        },
+        "qC": {
+            "comment": "1-й символ — `c`",
+            "a": "λ L qBackA",
+            "b": "λ L qBackB",
+            "c": "λ R qC",
+            "d": "λ L qBackD",
+            "λ": "!"
+        },
+        "qD": {
+            "comment": "1-й символ — `d` ",
+            "a": "λ L qBackA",
+            "b": "λ L qBackB",
+            "c": "λ L qBackC",
+            "d": "λ R qD",
+            "λ": "!"
+        },
+        "qBackA": {
+            "comment": "Возврат, найден `a`",
+            "a": "a R qWriteA",
+            "b": "b R qWriteA",
+            "c": "c R qWriteA",
+            "d": "d R qWriteA",
+            "λ": "L"
+        },
+        "qBackB": {
+            "comment": "Возврат, найден `b`",
+            "a": "a R qWriteB",
+            "b": "b R qWriteB",
+            "c": "c R qWriteB",
+            "d": "d R qWriteB",
+            "λ": "L"
+        },
+        "qBackC": {
+            "comment": "Возврат, найден `c`",
+            "a": "a R qWriteC",
+            "b": "b R qWriteC",
+            "c": "c R qWriteC",
+            "d": "d R qWriteC",
+            "λ": "L"
+        },
+        "qBackD": {
+            "comment": "Возврат, найден `d`",
+            "a": "a R qWriteD",
+            "b": "b R qWriteD",
+            "c": "c R qWriteD",
+            "d": "d R qWriteD",
+            "λ": "L"
+        },
+        "qWriteA": {
+            "comment": " Запись `a` ",
+            "a": "a R qFindRest",
+            "b": "a R qFindRest",
+            "c": "a R qFindRest",
+            "d": "a R qFindRest",
+            "λ": "a R qFindRest"
+        },
+        "qWriteB": {
+            "comment": "Запись `b`  ",
+            "a": "b R qFindRest",
+            "b": "b R qFindRest",
+            "c": "b R qFindRest",
+            "d": "b R qFindRest",
+            "λ": "b R qFindRest"
+        },
+        "qWriteC": {
+            "comment": "Запись `c`",
+            "a": "c R qFindRest",
+            "b": "c R qFindRest",
+            "c": "c R qFindRest",
+            "d": "c R qFindRest",
+            "λ": "c R qFindRest"
+        },
+        "qWriteD": {
+            "comment": "Запись `d` ",
+            "a": "d R qFindRest",
+            "b": "d R qFindRest",
+            "c": "d R qFindRest",
+            "d": "d R qFindRest",
+            "λ": "d R qFindRest"
+        },
+        "qFindRest": {
+            "comment": "Поиск остатка",
+            "a": "λ R qErase",
+            "b": "λ R qErase",
+            "c": "λ R qErase",
+            "d": "λ R qErase",
+            "λ": "R"
+        },
+        "qErase": {
+            "comment": "Очистка остатка ",
+            "a": "λ R qErase",
+            "b": "λ R qErase",
+            "c": "λ R qErase",
+            "d": "λ R qErase",
+            "λ": "!"
+        }
+    },
+    "word": ""
+}
